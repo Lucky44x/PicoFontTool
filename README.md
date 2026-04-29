@@ -21,11 +21,13 @@ Each Entry is indexed with the numerical value of it's codepoint
 ## Glyph Data Structure
 | Byte              | Contents                                      |
 |-                  |-                                              |
-| 0                 | 4 bit unsigned Width, 4 bit unsigned Height   |
+| 0                 | 4 bit unsigned Width, 4 bit unsigned Height **\*** |
 | 1                 | 4 bit signed OffsetX, 4 bit signed OffsetY    |
 | 2                 | signed byte underline offset                  |
 | 3                 | unsigned byte advance offset                  |
 | 4 - (w*h) / 8     | 1bpp Bitmap                                   |
+
+**\*** The Width and Height in the first byte are encoded as such: Take the literal numeric value of the 4 bit and add 1. This allows the range to be 1 - 16, instead of 0 - 15. We Drop the 0, as characters that are 0 pixels wide or high are invisible, as such they shouldn't be in this font 
 
 Here the underline offset takes up a whole byte, which is way too much for it's value range, but part of it could be repurposed for other uses
 

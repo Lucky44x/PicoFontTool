@@ -193,6 +193,10 @@ writeCharactersToFile :: proc(
             u8((currentOffset >> 16) & 0xFF),  // Byte 2 (MSB)
         }
         os.write_at(file, bytes24[:], i64(codepoint * 3))
+        // Modify width and height to fit into ranges
+        char.width -= 1
+        char.height -= 1
+
         // Write actual character Data
         wh_byte: u8 = ((char.width & 0x0F) << 4) | (char.height & 0x0F)
         off_byte: u8 = u8(((char.offX & 0x0F) << 4) | (char.offY & 0x0F))
