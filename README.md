@@ -8,8 +8,8 @@ Alas, I decided to write a custom format, which is byte packed and allows O(1) l
 ## General File Structure
 | Bytes             | Contents         |
 |-                  |-                 |
-| 0x0000 - 0x2FFFD  | Lookup Table     |
-| 0x2FFFE - EOF     | Glyph Data       |
+| 0x0000 - 0x2FFFF  | Lookup Table     |
+| 0x30000 - EOF     | Glyph Data       |
 
 ## Lookup Table Entry Structure
 | Bytes             | Contents                                              |
