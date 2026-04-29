@@ -1,0 +1,4 @@
+*.bdf
+build/
+*.exe
+*.bin
